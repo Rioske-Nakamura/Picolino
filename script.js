@@ -35,8 +35,7 @@
         select.appendChild(option);
       });
 
-      // sempre que mudar o pedido selecionado, recarrega os checkboxes
-      select.addEventListener("change", () => {
+         select.addEventListener("change", () => {
         mostrarCheckboxStatus(select.value);
       });
     }
