@@ -20,7 +20,12 @@
       lista.innerHTML = "";
       pedidos.forEach((pedido, index) => {
         let item = document.createElement("li");
-        item.textContent = `Pedido ${index + 1}: ${pedido.nome} - Quantidade: ${pedido.quantidade} - Valor: R$${pedido.valor.toFixed(2)} - Status: ${pedido.status}`;
+        if (pedido.status in statusOpcoes) {
+          item.textContent = `Pedido ${index + 1}: ${pedido.nome} - Quantidade: ${pedido.quantidade} - Valor: R$${pedido.valor.toFixed(2)} - Status: ${pedido.status}`;
+        }
+        else {
+          item.textContent = `Pedido ${index + 1}: ${pedido.nome} - Quantidade: ${pedido.quantidade} - Valor: R$${pedido.valor.toFixed(2)} - Status: Desconhecido`;
+        }
         lista.appendChild(item);
       });
     }
