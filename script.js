@@ -24,9 +24,11 @@ const statusOpcoes = [
 function listarPedidos() {
   let lista = document.getElementById("lista-pedidos");
   lista.innerHTML = "";
+
   pedidos.forEach((pedido, index) => {
     let item = document.createElement("li");
-    if (pedido.status in statusOpcoes) {
+
+    if (statusOpcoes.includes(pedido.status)) {
       item.textContent = `Pedido ${index + 1}: ${pedido.nome} - Quantidade: ${
         pedido.quantidade
       } - Valor: R$${pedido.valor.toFixed(2)} - Status: ${pedido.status}`;
@@ -35,6 +37,7 @@ function listarPedidos() {
         pedido.quantidade
       } - Valor: R$${pedido.valor.toFixed(2)} - Status: Desconhecido`;
     }
+
     lista.appendChild(item);
   });
 }
