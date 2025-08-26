@@ -19,3 +19,6 @@ function VerificaAno() {
     ).innerText = `${anos.getDate()} do ${mes} de ${anos.getFullYear()} não É bissexto`;
   }
 }
+
+
+//https://github.com/Rioske-Nakamura/Picolino
